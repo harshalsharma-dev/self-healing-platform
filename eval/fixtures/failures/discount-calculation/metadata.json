@@ -1,0 +1,23 @@
+{
+    "case_id": "FAIL-001",
+    "title": "Incorrect discount calculation",
+    "repository": "self-healing-platform",
+    "application": "ShopLite",
+    "branch": "bug/incorrect-discount-calculation",
+    "baseline_commit": "8719a85",
+    "failing_commit": "3779efb",
+    "source": "github_actions",
+    "workflow": "ShopLite CI",
+    "workflow_run_number": 2,
+    "total_tests": 10,
+    "passed_tests": 8,
+    "failed_tests": 2,
+    "failed_test_names": [
+        "test_invoice_with_discount",
+        "test_invoice_with_full_discount"
+    ],
+    "artifacts": {
+        "raw_log": "failure.txt",
+        "junit_report": "junit.xml"
+    }
+}
