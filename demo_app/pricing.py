@@ -38,7 +38,7 @@ def generate_invoice(order: Order) -> Invoice:
         order.discount_pct,
     )
 
-    total_amount = round_money(subtotal - discount_amount)
+    total_amount = round_money(subtotal + discount_amount)
 
     return Invoice(
         order_id=order.order_id,
