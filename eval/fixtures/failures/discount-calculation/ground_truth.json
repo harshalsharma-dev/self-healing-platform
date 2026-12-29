@@ -1,0 +1,15 @@
+{
+    "case_id": "FAIL-001",
+    "failure_type": "code_bug",
+    "exception_type": "AssertionError",
+    "root_cause": "Discount amount is added instead of subtracted from the subtotal.",
+    "affected_file": "demo_app/pricing.py",
+    "affected_function": "generate_invoice",
+    "incorrect_code": "total_amount = round_money(subtotal + discount_amount)",
+    "expected_fix": "total_amount = round_money(subtotal - discount_amount)",
+    "is_fixable": true,
+    "expected_tests_after_fix": {
+        "passed": 10,
+        "failed": 0
+    }
+}

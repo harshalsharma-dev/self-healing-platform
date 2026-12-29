@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="10" time="0.133" timestamp="2026-12-29T09:34:00.110875+00:00" hostname="runnervmee2he"><testcase classname="demo_app.tests.test_orders" name="test_create_order" time="0.008" /><testcase classname="demo_app.tests.test_orders" name="test_get_existing_order" time="0.007" /><testcase classname="demo_app.tests.test_orders" name="test_get_nonexistent_order" time="0.004" /><testcase classname="demo_app.tests.test_orders" name="test_create_order_invalid_quantity" time="0.004" /><testcase classname="demo_app.tests.test_orders" name="test_create_order_empty_items" time="0.003" /><testcase classname="demo_app.tests.test_orders" name="test_create_order_invalid_discount" time="0.004" /><testcase classname="demo_app.tests.test_pricing" name="test_invoice_without_discount" time="0.006" /><testcase classname="demo_app.tests.test_pricing" name="test_invoice_with_discount" time="0.006"><failure message="AssertionError: assert Decimal('3850.00') == Decimal('3150.00')&#10; +  where Decimal('3850.00') = Decimal('3850.00')&#10; +  and   Decimal('3150.00') = Decimal('3150.00')">client = &lt;starlette.testclient.TestClient object at 0x7fc748451a30&gt;
+order_payload = {'customer_id': 'CUST001', 'items': [{'product_id': 'PROD001', 'product_name': 'Keyboard', 'quantity': 2, 'unit_price'...0.00'}, {'product_id': 'PROD002', 'product_name': 'Mouse', 'quantity': 1, 'unit_price': '500.00'}], 'discount_pct': 10}
+
+    def test_invoice_with_discount(client, order_payload):
+        order = client.post("/orders", json=order_payload).json()
+    
+        response = client.get(f"/orders/{order['order_id']}/invoice")
+    
+        assert response.status_code == 200
+    
+        invoice = response.json()
+    
+        assert Decimal(invoice["subtotal"]) == Decimal("3500.00")
+        assert Decimal(invoice["discount_pct"]) == Decimal("10")
+        assert Decimal(invoice["discount_amount"]) == Decimal("350.00")
+&gt;       assert Decimal(invoice["total_amount"]) == Decimal("3150.00")
+E       AssertionError: assert Decimal('3850.00') == Decimal('3150.00')
+E        +  where Decimal('3850.00') = Decimal('3850.00')
+E        +  and   Decimal('3150.00') = Decimal('3150.00')
+
+demo_app/tests/test_pricing.py:32: AssertionError</failure></testcase><testcase classname="demo_app.tests.test_pricing" name="test_invoice_with_full_discount" time="0.007"><failure message="AssertionError: assert Decimal('7000.00') == Decimal('0.00')&#10; +  where Decimal('7000.00') = Decimal('7000.00')&#10; +  and   Decimal('0.00') = Decimal('0.00')">client = &lt;starlette.testclient.TestClient object at 0x7fc74843e8a0&gt;
+order_payload = {'customer_id': 'CUST001', 'items': [{'product_id': 'PROD001', 'product_name': 'Keyboard', 'quantity': 2, 'unit_price'....00'}, {'product_id': 'PROD002', 'product_name': 'Mouse', 'quantity': 1, 'unit_price': '500.00'}], 'discount_pct': 100}
+
+    def test_invoice_with_full_discount(client, order_payload):
+        order_payload["discount_pct"] = 100
+    
+        order = client.post("/orders", json=order_payload).json()
+    
+        response = client.get(f"/orders/{order['order_id']}/invoice")
+    
+        assert response.status_code == 200
+    
+        invoice = response.json()
+    
+        assert Decimal(invoice["discount_amount"]) == Decimal("3500.00")
+&gt;       assert Decimal(invoice["total_amount"]) == Decimal("0.00")
+E       AssertionError: assert Decimal('7000.00') == Decimal('0.00')
+E        +  where Decimal('7000.00') = Decimal('7000.00')
+E        +  and   Decimal('0.00') = Decimal('0.00')
+
+demo_app/tests/test_pricing.py:47: AssertionError</failure></testcase><testcase classname="demo_app.tests.test_pricing" name="test_invoice_nonexistent_order" time="0.004" /></testsuite></testsuites>
