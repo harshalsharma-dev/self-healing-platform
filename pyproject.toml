@@ -19,6 +19,6 @@ indent-style = "space"
 line-ending = "lf"
 
 [tool.pytest.ini_options]
-testpaths = ["demo_app/tests"]
+testpaths = ["demo_app/tests", "tests"]
 pythonpath = ["."]
 addopts = "-v --strict-markers --strict-config"
