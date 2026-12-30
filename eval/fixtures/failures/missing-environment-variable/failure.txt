@@ -1,0 +1,16 @@
+==================== test session starts ====================
+platform linux -- Python 3.12.3
+collected 10 items
+
+demo_app/tests/test_application_settings.py::test_application_settings FAILED
+
+=================================== FAILURES ===================================
+________________________ test_application_settings ________________________
+
+E       RuntimeError: Missing environment variable: APP_SECRET
+
+demo_app/tests/test_application_settings.py:25: RuntimeError
+
+=========================== short test summary info ============================
+FAILED demo_app/tests/test_application_settings.py::test_application_settings - RuntimeError: Missing environment variable: APP_SECRET
+======================== 1 failed, 9 passed in 0.15s =========================

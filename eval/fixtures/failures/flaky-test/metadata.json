@@ -1,0 +1,41 @@
+{
+  "case_id": "FAIL-008",
+  "title": "Flaky Test",
+  "application": "ShopLite",
+  "source": "synthetic",
+  "total_tests": 10,
+  "passed_tests": 9,
+  "failed_tests": 1,
+  "context": {
+    "execution_history": [
+      {
+        "file_path": "demo_app/tests/test_order_processing_time.py",
+        "test_name": "test_order_processing_time",
+        "commit_sha": "abc1234",
+        "environment": "python-3.12-linux",
+        "passed": true
+      },
+      {
+        "file_path": "demo_app/tests/test_order_processing_time.py",
+        "test_name": "test_order_processing_time",
+        "commit_sha": "abc1234",
+        "environment": "python-3.12-linux",
+        "passed": false
+      },
+      {
+        "file_path": "demo_app/tests/test_order_processing_time.py",
+        "test_name": "test_order_processing_time",
+        "commit_sha": "abc1234",
+        "environment": "python-3.12-linux",
+        "passed": true
+      },
+      {
+        "file_path": "demo_app/tests/test_order_processing_time.py",
+        "test_name": "test_order_processing_time",
+        "commit_sha": "abc1234",
+        "environment": "python-3.12-linux",
+        "passed": false
+      }
+    ]
+  }
+}

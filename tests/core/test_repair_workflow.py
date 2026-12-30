@@ -4,7 +4,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from core.models import SandboxTestResult, TestSummary
+from core.models import SandboxTestResult
+from core.models import TestSummary as Summary
 from core.repair_workflow import execute_repair, snapshot_files
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -43,7 +44,7 @@ def make_test_result(
         exit_code=exit_code,
         duration_seconds=0.1,
         output="Simulated test output",
-        summary=TestSummary(
+        summary=Summary(
             total=passed + failed,
             passed=passed,
             failed=failed,

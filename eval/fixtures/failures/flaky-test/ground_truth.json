@@ -1,0 +1,5 @@
+{
+  "case_id": "FAIL-008",
+  "failure_type": "flaky_test",
+  "exception_type": "AssertionError"
+}

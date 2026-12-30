@@ -1,0 +1,5 @@
+{
+  "case_id": "FAIL-010",
+  "failure_type": "unknown",
+  "exception_type": "RuntimeError"
+}

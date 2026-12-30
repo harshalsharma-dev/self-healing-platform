@@ -1,0 +1,12 @@
+{
+  "case_id": "FAIL-009",
+  "title": "Wrong Test Expectation",
+  "application": "ShopLite",
+  "source": "synthetic",
+  "total_tests": 10,
+  "passed_tests": 9,
+  "failed_tests": 1,
+  "context": {
+    "verified_test_mismatch": "The approved pricing specification requires ROUND_HALF_UP rounding. The expected test value does not match that specification."
+  }
+}

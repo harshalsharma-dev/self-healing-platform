@@ -1,0 +1,10 @@
+{
+  "case_id": "FAIL-003",
+  "title": "Incorrect Data Type",
+  "application": "ShopLite",
+  "source": "synthetic",
+  "total_tests": 10,
+  "passed_tests": 9,
+  "failed_tests": 1,
+  "context": {}
+}

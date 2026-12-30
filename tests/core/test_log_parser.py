@@ -111,3 +111,73 @@ def test_parse_incomplete_log():
     assert result.summary.total is None
     assert result.summary.failed is None
     assert result.failed_tests == []
+
+
+def test_parse_ansi_colored_log():
+    raw_log = (
+        "collected 1 item\n"
+        "\x1b[31mFAILED demo_app/tests/test_pricing.py"
+        "::test_invoice - AssertionError: Incorrect total"
+        "\x1b[0m\n"
+        "===== 1 failed in 0.10s =====\n"
+    )
+
+    parsed = parse_log(raw_log)
+
+    assert len(parsed.failed_tests) == 1
+    assert parsed.summary.failed == 1
+    assert "AssertionError" in parsed.exception_types
+    assert parsed.raw_log == raw_log
+
+
+def test_parse_windows_line_endings():
+    raw_log = (
+        "collected 1 item\r\n"
+        "FAILED demo_app/tests/test_pricing.py"
+        "::test_invoice - KeyError: customer_id\r\n"
+        "===== 1 failed in 0.10s =====\r\n"
+    )
+
+    parsed = parse_log(raw_log)
+
+    assert len(parsed.failed_tests) == 1
+    assert parsed.summary.failed == 1
+    assert "KeyError" in parsed.exception_types
+    assert parsed.raw_log == raw_log
+
+
+def test_parse_collection_error():
+    raw_log = (
+        "collected 0 items / 1 error\n"
+        "E   ModuleNotFoundError: No module named 'requests'\n"
+        "ERROR demo_app/tests/test_export.py\n"
+        "===== 1 error in 0.10s =====\n"
+    )
+
+    parsed = parse_log(raw_log)
+
+    assert parsed.summary.total == 0
+    assert parsed.summary.errors == 1
+    assert "ModuleNotFoundError" in parsed.exception_types
+    assert "No module named 'requests'" in parsed.error_messages
+    assert parsed.failed_tests == []
+
+
+def test_parse_multiple_exception_types():
+    raw_log = (
+        "collected 2 items\n"
+        "FAILED demo_app/tests/test_orders.py"
+        "::test_order - KeyError: customer_id\n"
+        "FAILED demo_app/tests/test_pricing.py"
+        "::test_price - TypeError: Invalid amount\n"
+        "===== 2 failed in 0.10s =====\n"
+    )
+
+    parsed = parse_log(raw_log)
+
+    assert len(parsed.failed_tests) == 2
+    assert parsed.summary.failed == 2
+    assert set(parsed.exception_types) == {
+        "KeyError",
+        "TypeError",
+    }

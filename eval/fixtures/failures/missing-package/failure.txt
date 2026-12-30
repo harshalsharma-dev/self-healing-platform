@@ -1,0 +1,16 @@
+==================== test session starts ====================
+platform linux -- Python 3.12.3
+collected 10 items
+
+demo_app/tests/test_export_invoice.py::test_export_invoice FAILED
+
+=================================== FAILURES ===================================
+________________________ test_export_invoice ________________________
+
+E       ModuleNotFoundError: No module named 'invoice_exporter'
+
+demo_app/tests/test_export_invoice.py:25: ModuleNotFoundError
+
+=========================== short test summary info ============================
+FAILED demo_app/tests/test_export_invoice.py::test_export_invoice - ModuleNotFoundError: No module named 'invoice_exporter'
+======================== 1 failed, 9 passed in 0.15s =========================

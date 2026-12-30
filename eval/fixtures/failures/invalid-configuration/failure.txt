@@ -1,0 +1,16 @@
+==================== test session starts ====================
+platform linux -- Python 3.12.3
+collected 10 items
+
+demo_app/tests/test_configuration.py::test_configuration FAILED
+
+=================================== FAILURES ===================================
+________________________ test_configuration ________________________
+
+E       ValueError: Invalid configuration: unsupported application mode
+
+demo_app/tests/test_configuration.py:25: ValueError
+
+=========================== short test summary info ============================
+FAILED demo_app/tests/test_configuration.py::test_configuration - ValueError: Invalid configuration: unsupported application mode
+======================== 1 failed, 9 passed in 0.15s =========================

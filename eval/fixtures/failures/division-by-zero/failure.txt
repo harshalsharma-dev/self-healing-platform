@@ -1,0 +1,16 @@
+==================== test session starts ====================
+platform linux -- Python 3.12.3
+collected 10 items
+
+demo_app/tests/test_average_order_amount.py::test_average_order_amount FAILED
+
+=================================== FAILURES ===================================
+________________________ test_average_order_amount ________________________
+
+E       ZeroDivisionError: division by zero
+
+demo_app/tests/test_average_order_amount.py:25: ZeroDivisionError
+
+=========================== short test summary info ============================
+FAILED demo_app/tests/test_average_order_amount.py::test_average_order_amount - ZeroDivisionError: division by zero
+======================== 1 failed, 9 passed in 0.15s =========================

@@ -1,0 +1,5 @@
+{
+  "case_id": "FAIL-009",
+  "failure_type": "wrong_test",
+  "exception_type": "AssertionError"
+}

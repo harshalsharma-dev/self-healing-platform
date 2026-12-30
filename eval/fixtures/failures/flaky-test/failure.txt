@@ -1,0 +1,16 @@
+==================== test session starts ====================
+platform linux -- Python 3.12.3
+collected 10 items
+
+demo_app/tests/test_order_processing_time.py::test_order_processing_time FAILED
+
+=================================== FAILURES ===================================
+________________________ test_order_processing_time ________________________
+
+E       AssertionError: Order processing exceeded expected duration
+
+demo_app/tests/test_order_processing_time.py:25: AssertionError
+
+=========================== short test summary info ============================
+FAILED demo_app/tests/test_order_processing_time.py::test_order_processing_time - AssertionError: Order processing exceeded expected duration
+======================== 1 failed, 9 passed in 0.15s =========================

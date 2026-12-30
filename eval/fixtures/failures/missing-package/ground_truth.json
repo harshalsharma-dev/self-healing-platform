@@ -1,0 +1,5 @@
+{
+  "case_id": "FAIL-005",
+  "failure_type": "missing_package",
+  "exception_type": "ModuleNotFoundError"
+}

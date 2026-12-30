@@ -1,0 +1,16 @@
+==================== test session starts ====================
+platform linux -- Python 3.12.3
+collected 10 items
+
+demo_app/tests/test_invoice_metadata.py::test_invoice_metadata FAILED
+
+=================================== FAILURES ===================================
+________________________ test_invoice_metadata ________________________
+
+E       KeyError: 'customer_id'
+
+demo_app/tests/test_invoice_metadata.py:25: KeyError
+
+=========================== short test summary info ============================
+FAILED demo_app/tests/test_invoice_metadata.py::test_invoice_metadata - KeyError: 'customer_id'
+======================== 1 failed, 9 passed in 0.15s =========================

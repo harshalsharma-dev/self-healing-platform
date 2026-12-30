@@ -1,0 +1,5 @@
+{
+  "case_id": "FAIL-003",
+  "failure_type": "code_bug",
+  "exception_type": "TypeError"
+}

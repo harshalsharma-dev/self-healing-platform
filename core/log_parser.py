@@ -28,6 +28,8 @@ SUMMARY_PATTERN = re.compile(
     re.MULTILINE,
 )
 
+ANSI_ESCAPE_PATTERN = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
+
 
 def parse_exception(
     error: str,
@@ -167,6 +169,11 @@ def parse_test_summary(raw_log: str) -> TestSummary:
 
 
 def parse_log(raw_log: str) -> ParsedFailure:
+    original_log = raw_log
+
+    raw_log = ANSI_ESCAPE_PATTERN.sub("", raw_log)
+    raw_log = raw_log.replace("\r\n", "\n")
+
     failed_tests = parse_failed_tests(raw_log)
 
     attach_line_numbers(failed_tests, raw_log)
@@ -191,7 +198,7 @@ def parse_log(raw_log: str) -> ParsedFailure:
                 error_messages.add(message)
 
     return ParsedFailure(
-        raw_log=raw_log,
+        raw_log=original_log,
         failed_tests=failed_tests,
         summary=parse_test_summary(raw_log),
         exception_types=sorted(exception_types),
