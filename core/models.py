@@ -93,3 +93,29 @@ class SourceAnalysis:
     imports: list[str] = field(default_factory=list)
     functions: list[FunctionInfo] = field(default_factory=list)
     classes: list[ClassInfo] = field(default_factory=list)
+
+
+@dataclass
+class PatchFileChange:
+    file_path: str
+    added_lines: int
+    deleted_lines: int
+
+    @property
+    def total_changed_lines(self) -> int:
+        return self.added_lines + self.deleted_lines
+
+
+@dataclass
+class PatchValidationResult:
+    is_valid: bool
+    changed_files: list[PatchFileChange] = field(default_factory=list)
+    violations: list[str] = field(default_factory=list)
+
+    @property
+    def total_files(self) -> int:
+        return len(self.changed_files)
+
+    @property
+    def total_changed_lines(self) -> int:
+        return sum(change.total_changed_lines for change in self.changed_files)
