@@ -119,3 +119,19 @@ class PatchValidationResult:
     @property
     def total_changed_lines(self) -> int:
         return sum(change.total_changed_lines for change in self.changed_files)
+
+
+@dataclass
+class SandboxTestResult:
+    exit_code: int | None
+    duration_seconds: float
+    output: str = field(repr=False)
+    summary: TestSummary = field(default_factory=TestSummary)
+    timed_out: bool = False
+    execution_error: str | None = None
+
+    @property
+    def success(self) -> bool:
+        return (
+            self.exit_code == 0 and not self.timed_out and self.execution_error is None
+        )
