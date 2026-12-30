@@ -62,3 +62,34 @@ class TestExecution:
 class ClassificationContext:
     execution_history: list[TestExecution] = field(default_factory=list)
     verified_test_mismatch: str | None = None
+
+
+@dataclass
+class FunctionInfo:
+    name: str
+    qualified_name: str
+    parameters: list[str]
+    start_line: int
+    end_line: int
+    source_code: str
+    docstring: str | None = None
+    is_async: bool = False
+    calls: list[str] = field(default_factory=list)
+
+
+@dataclass
+class ClassInfo:
+    name: str
+    qualified_name: str
+    start_line: int
+    end_line: int
+    methods: list[str] = field(default_factory=list)
+    docstring: str | None = None
+
+
+@dataclass
+class SourceAnalysis:
+    file_path: str
+    imports: list[str] = field(default_factory=list)
+    functions: list[FunctionInfo] = field(default_factory=list)
+    classes: list[ClassInfo] = field(default_factory=list)
