@@ -135,3 +135,31 @@ class SandboxTestResult:
         return (
             self.exit_code == 0 and not self.timed_out and self.execution_error is None
         )
+
+
+@dataclass
+class RepairResult:
+    commit_sha: str
+    baseline: SandboxTestResult | None = None
+    validation: PatchValidationResult | None = None
+    post_patch: SandboxTestResult | None = None
+    patch_applied: bool = False
+    error: str | None = None
+
+    @property
+    def success(self) -> bool:
+        return (
+            self.error is None
+            and self.baseline is not None
+            and self.baseline.exit_code == 1
+            and self.baseline.execution_error is None
+            and not self.baseline.timed_out
+            and self.validation is not None
+            and self.validation.is_valid
+            and self.patch_applied
+            and self.post_patch is not None
+            and self.post_patch.success
+            and self.baseline.summary.total is not None
+            and self.post_patch.summary.total == self.baseline.summary.total
+            and self.post_patch.summary.passed == self.baseline.summary.total
+        )
