@@ -47,3 +47,18 @@ class ClassificationResult:
     reason: str
     evidence: list[str] = field(default_factory=list)
     needs_human: bool = True
+
+
+@dataclass
+class TestExecution:
+    test_name: str
+    file_path: str
+    commit_sha: str
+    environment: str
+    passed: bool
+
+
+@dataclass
+class ClassificationContext:
+    execution_history: list[TestExecution] = field(default_factory=list)
+    verified_test_mismatch: str | None = None
