@@ -31,3 +31,33 @@
 
 - Non-blocking Starlette TestClient deprecation warning.
 - In-memory storage does not persist across application restarts.
+
+
+### Stage 1 - Python Foundation
+
+Completed: 2026-12-30
+
+#### Added
+
+- Structured failure and repair data models.
+- CI failure log parser with ANSI and CRLF support.
+- Normalized SHA-256 failure fingerprinting.
+- Rule-based failure classification.
+- AST-based Python source analysis.
+- Patch safety validation.
+- Temporary Git commit workspace management.
+- Restricted Docker sandbox execution.
+- Reusable repair verification workflow.
+- Nine synthetic failure fixtures.
+- Failure classification evaluation pipeline.
+- Automated parser, security and workflow tests.
+- Stage 1 documentation and architecture decision.
+
+#### Verified
+
+- 154 automated tests passed.
+- All Ruff checks passed.
+- All 10 development failure scenarios classified correctly.
+- All 10 failure fingerprints generated and unique.
+- Successful manual repair of the intentional discount bug.
+- Original repository preserved during repair execution.

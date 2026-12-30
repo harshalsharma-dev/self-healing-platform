@@ -3,72 +3,45 @@
 
 ## Overview
 
-An AI-powered software engineering platform designed to investigate
-CI failures, identify root causes, propose safe code patches, and
-validate fixes through automated testing and human approval.
+A software engineering platform designed to investigate CI failures,
+identify root causes, propose safe patches, and verify fixes through
+automated testing and human approval.
 
-The project follows a stage-wise implementation approach, starting
-with a simple demo application and gradually integrating Python,
-FastAPI, PySpark, Generative AI, RAG, AI agents, and MCP.
+The project follows a stage-wise approach using Python, FastAPI,
+PySpark, Generative AI, RAG, AI agents, and MCP.
 
 ## Demo Application - ShopLite
 
-ShopLite is a lightweight e-commerce backend used to generate,
-reproduce, and investigate software failures.
-
-### Features
+A lightweight e-commerce backend used to reproduce and investigate
+software failures.
 
 - Order creation and retrieval
-- Invoice generation
-- Discount and pricing calculations
+- Invoice generation and discount calculations
 - Request validation and error handling
-- Automated testing
-- GitHub Actions CI pipeline
+- Automated testing and GitHub Actions CI
 
 ## Technology Stack
 
-### Currently Implemented
+**Implemented:** Python 3.12, FastAPI (ShopLite), Pydantic,
+Pytest, Ruff, Docker, GitHub Actions.
 
-- Python 3.12
-- FastAPI
-- Pydantic
-- Pytest
-- Ruff
-- GitHub Actions
-
-### Planned Integrations
-
-- PostgreSQL
-- PySpark
-- Ollama and local LLMs
-- RAG and vector search
-- LangGraph
-- MCP
-- Docker-based sandbox
+**Planned:** PostgreSQL, PySpark, Ollama, RAG, LangGraph and MCP.
 
 ## Project Structure
 
 ```text
 self-healing-platform/
-├── app/                # Main platform API
-├── core/               # Failure investigation logic
-├── index/              # Code indexing and retrieval
-├── agents/             # AI agent workflows
-├── mcp_server/         # MCP tools and server
-├── sandbox/            # Isolated code execution
-├── spark_jobs/         # Data processing and analytics
-├── eval/               # Evaluation datasets and metrics
-├── demo_app/           # ShopLite application
-│   ├── main.py
-│   ├── models.py
-│   ├── orders.py
-│   ├── pricing.py
-│   └── tests/
-├── docs/               # Project documentation
-├── .github/workflows/  # CI pipeline
-├── requirements.txt
-├── pyproject.toml
-└── README.md
+├── app/           # Platform API
+├── core/          # Failure analysis and repair logic
+├── index/         # Code indexing and retrieval
+├── agents/        # AI agent workflows
+├── mcp_server/    # MCP integration
+├── sandbox/       # Isolated test execution
+├── spark_jobs/    # Data analytics
+├── eval/          # Failure datasets and evaluation
+├── demo_app/      # ShopLite application
+├── tests/         # Automated tests
+└── docs/          # Project documentation
 ```
 
 ## Local Setup
@@ -76,10 +49,10 @@ self-healing-platform/
 ```bash
 git clone https://github.com/harshalsharma-dev/self-healing-platform.git
 cd self-healing-platform
+git switch stage-1-python
 
 python3 -m venv .venv
 source .venv/bin/activate
-
 pip install -r requirements.txt
 ```
 
@@ -91,75 +64,70 @@ uvicorn demo_app.main:app --reload --port 8001
 
 Swagger UI: http://localhost:8001/docs
 
-## API Endpoints
+## Stage 1 - Python Foundation
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /orders | Create an order |
-| GET | /orders/{order_id} | Retrieve an order |
-| GET | /orders/{order_id}/invoice | Generate an invoice |
+- CI failure log parsing and fingerprinting.
+- Rule-based failure classification.
+- AST-based source code analysis.
+- Patch safety validation.
+- Temporary Git workspaces and Docker sandbox.
+- Baseline and post-patch test verification.
+- Failure dataset generation and evaluation.
 
-## Testing and Code Quality
+## Testing and Evaluation
 
 ```bash
-python -m pytest
 ruff check .
 ruff format --check .
+python -m pytest -q
+python -m eval.evaluate_failures
 ```
 
-The initial baseline contains 10 automated tests covering order
-management, validation, invoice generation, and discount calculations.
+Build the sandbox image:
 
-## Continuous Integration
+```bash
+docker build -t self-healing-sandbox:0.1 -f sandbox/Dockerfile .
+```
 
-GitHub Actions automatically runs linting, formatting checks,
-and automated tests on pushes and pull requests.
+### Results
 
-Test logs and JUnit XML reports are uploaded as workflow artifacts.
+| Metric | Result |
+|--------|--------|
+| Automated tests | 154 passed |
+| Failure scenarios | 10 |
+| Classification accuracy | 100% |
+| Parser verification | 10/10 |
+| Unique fingerprints | 10 |
+| Manual repair | 8/10 to 10/10 passed |
 
-## Failure Dataset
-
-The first intentional failure scenario demonstrates an incorrect
-discount calculation.
-
-- Case ID: FAIL-001
-- Failure type: Business logic bug
-- Baseline: 10 passed tests
-- Buggy execution: 8 passed and 2 failed tests
-- Bug branch: bug/incorrect-discount-calculation
-
-Failure artifacts are maintained under:
-
-`eval/fixtures/failures/discount-calculation/`
-
-Ground truth is reserved for evaluation and must not be exposed
-to investigation agents or retrieval pipelines.
+Accuracy is measured on a controlled development dataset.
 
 ## Implementation Roadmap
 
-| Stage | Description |
-|-------|-------------|
-| 0 | Project setup, ShopLite and CI |
-| 1 | Python failure investigation |
-| 2 | FastAPI platform backend |
-| 3 | PySpark analytics |
-| 4 | Generative AI fundamentals |
-| 5 | Retrieval-Augmented Generation |
-| 6 | AI agents and MCP integration |
-| 7 | Fine-tuning, optimization and final deployment |
+| Stage | Description | Status |
+|-------|-------------|--------|
+| 0 | Project setup, ShopLite and CI | Completed |
+| 1 | Python failure investigation | Completed |
+| 2 | FastAPI platform backend | Pending |
+| 3 | PySpark analytics | Pending |
+| 4 | Generative AI | Pending |
+| 5 | RAG | Pending |
+| 6 | AI agents and MCP | Pending |
+| 7 | Fine-tuning and deployment | Pending |
 
-## Current Limitations
+## Safety and Limitations
 
-- ShopLite uses in-memory storage.
-- Orders are reset when the application restarts.
-- AI-based investigation and repair are not implemented yet.
-- A non-blocking Starlette TestClient deprecation warning is known.
+- Protect tests, sensitive files and configurations.
+- Validate patches before execution.
+- Execute tests in an isolated Docker sandbox.
+- Preserve the original repository.
+- Keep evaluation ground truth separate from investigation.
+- Require human approval before creating repair PRs.
+- Currently, classification is rule-based and patches are manual.
+- AI integration and production security hardening are pending.
 
-## Safety Principles
+## Documentation
 
-- Use synthetic data only.
-- Validate proposed patches before execution.
-- Protect sensitive files and configurations.
-- Execute future repair tests in an isolated sandbox.
-- Require human approval before creating repair pull requests.
-- Never allow autonomous merging of AI-generated patches.
+- [Stage 1 Documentation](docs/STAGE_1_PYTHON.md)
+- [Architecture Decisions](docs/decisions/)
+- [Changelog](CHANGELOG.md)
