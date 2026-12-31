@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     app_env: str = "development"
     log_level: str = "INFO"
     api_v1_prefix: str = "/api/v1"
+    database_url: str = ""
 
     model_config = SettingsConfigDict(
         env_file=".env",
